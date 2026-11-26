@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Leeladevi | Python Full Stack Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#08050f;--card:#171020;--purple:#a855f7;--pink:#ec4899;--white:#fff;--muted:#c9bfd3}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--white);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit}
+.navbar{position:fixed;top:0;width:100%;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#10091bee;backdrop-filter:blur(15px);z-index:1000;border-bottom:1px solid #ffffff20}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--purple)}
+nav{display:flex;gap:20px}nav a{font-size:13px;color:var(--muted)}nav a:hover,nav a.active{color:var(--pink)}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:24px}
+section{padding:100px 8%;scroll-margin-top:65px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:130px}
+.hero-content{width:60%}.hero h1{font-size:clamp(45px,7vw,85px);line-height:1.2;background:linear-gradient(90deg,var(--purple),var(--pink));background-clip:text;color:transparent}
+.hero h2{font-size:clamp(18px,3vw,27px);margin:15px 0;color:var(--muted)}
+.hero h2 span,.about-content h3 span,.contact-info h3 span{color:var(--pink)}
+.hero-description,.about-content p,.contact-info p{color:#aaa;margin:20px 0}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;background:linear-gradient(120deg,var(--purple),var(--pink));margin:8px 8px 8px 0;font-weight:600;border:0;color:white;cursor:pointer}
+.secondary-btn{background:transparent;border:1px solid var(--purple)}
+.social-links{display:flex;gap:15px;margin-top:20px}
+.social-links a,.footer-social a{width:40px;height:40px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center}
+.social-links a:hover,.footer-social a:hover{background:var(--purple)}
+.hero-image{width:35%;display:flex;justify-content:center}
+.profile-card{width:320px;height:320px;padding:6px;border-radius:50%;background:linear-gradient(120deg,var(--purple),var(--pink));box-shadow:0 0 40px #a855f755;animation:float 4s infinite}
+.profile-card img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title span{color:var(--purple);letter-spacing:3px;font-size:13px}
+.section-title h2{font-size:38px;background:linear-gradient(90deg,var(--purple),var(--pink));background-clip:text;color:transparent}
+.about-container,.contact-container{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1.5fr;gap:45px;align-items:center}
+.about-card,.skill-card,.timeline-content,.experience-card,.project-card,.certificate-card,.contact-form-container{background:var(--card);padding:25px;border:1px solid #ffffff20;border-radius:18px;transition:.3s}
+.about-card{text-align:center;padding:60px 20px}.about-card i{font-size:55px;color:var(--purple)}
+.about-card h3{margin:15px 0}
+.about-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.about-info div{background:#ffffff0a;padding:12px;border-radius:10px;font-size:13px}
+.about-info span{display:block;color:#aaa}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill-card:hover,.project-card:hover,.certificate-card:hover,.experience-card:hover{transform:translateY(-7px);border-color:var(--purple)}
+.skill-icon{font-size:28px;color:var(--pink)}
+.skill-card h3{margin:8px 0}.skill-card p{font-size:12px;color:#aaa;min-height:40px}
+.skill-bar{height:5px;background:#ffffff20;border-radius:10px;margin-top:15px;overflow:hidden}
+.skill-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.timeline{max-width:850px;margin:auto}.timeline-item{border-left:3px solid var(--purple);padding:0 0 25px 30px}
+.timeline-content h3{font-size:20px}.timeline-content h4,.experience-content h4{color:var(--pink)}
+.timeline-date,.experience-date{color:var(--purple)}
+.experience-card{max-width:950px;margin:auto;display:flex;gap:25px}
+.experience-icon{font-size:35px;color:var(--purple)}
+.experience-tags,.project-tech{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.experience-tags span,.project-tech span{background:#a855f722;color:#d8aaff;padding:5px 10px;border-radius:20px;font-size:11px}
+.projects-grid,.certifications-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project-card{position:relative}.project-icon{font-size:30px;color:var(--purple)}
+.project-number{position:absolute;right:20px;top:15px;color:#ffffff40;font-size:28px}
+.project-card h3{margin:12px 0}.project-card p{font-size:13px;color:#aaa;min-height:100px}
+.project-btn{color:var(--pink);font-size:13px;font-weight:600}
+.certificate-card{text-align:center}.certificate-icon{font-size:35px;color:var(--purple);margin-bottom:10px}
+.certificate-card p,.certificate-card span{font-size:13px;color:#aaa}
+.contact-info h3{font-size:28px}.contact-item{margin:20px 0;display:flex;gap:15px;align-items:center}
+.contact-icon{color:var(--purple);font-size:22px}.contact-item span{display:block;color:#aaa;font-size:12px}
+.contact-item a{font-size:13px}
+.form-group{margin-bottom:15px}.form-group label{display:block;margin-bottom:5px;font-size:13px}
+.form-group input,.form-group textarea{width:100%;padding:12px;background:#ffffff0a;border:1px solid #ffffff30;border-radius:8px;color:white;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--purple)}
+footer{text-align:center;padding:40px 15px;background:#06030b;border-top:1px solid #ffffff20}
+.footer-logo{font-size:24px;font-weight:800;color:var(--purple)}
+.footer-social{display:flex;justify-content:center;gap:12px;margin:20px}
+.copyright{font-size:12px;color:#aaa}
+.scroll-top{position:fixed;bottom:20px;right:20px;width:45px;height:45px;border:0;border-radius:50%;background:linear-gradient(120deg,var(--purple),var(--pink));color:white;cursor:pointer;display:none;z-index:999}
+.scroll-top.show{display:block}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.active{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){nav{gap:10px}nav a{font-size:11px}.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+.menu-toggle{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:20px;background:#10091b;flex-direction:column}
+nav.active{display:flex}
+.hero{flex-direction:column;text-align:center}
+.hero-content,.hero-image{width:100%}
+.social-links{justify-content:center}
+.profile-card{width:250px;height:250px}
+.about-container,.contact-container{grid-template-columns:1fr}
+.projects-grid,.certifications-grid{grid-template-columns:1fr}
+.experience-card{flex-direction:column}
+}
+@media(max-width:520px){
+section{padding:75px 6%}
+.skills-grid,.about-info{grid-template-columns:1fr}
+.section-title h2{font-size:30px}
+.hero h1{font-size:48px}
+}
+</style>
+</head>
+
+<body>
+<header class="navbar">
+<div class="logo"><span>&lt;</span>LeelaVerse<span>/&gt;</span></div>
+<nav id="nav-menu">
+<a href="#home" class="nav-link active">Home</a><a href="#about" class="nav-link">About</a><a href="#skills" class="nav-link">Skills</a><a href="#education" class="nav-link">Education</a><a href="#experience" class="nav-link">Experience</a><a href="#projects" class="nav-link">Projects</a><a href="#certifications" class="nav-link">Certifications</a><a href="#contact" class="nav-link">Contact</a>
+</nav>
+<button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+</header>
+
+<section id="home" class="hero">
+<div class="hero-content">
+<p style="color:var(--purple)"> <i class="fas fa-code"></i> Hello, I'm</p>
+<h1>Leeladevi</h1>
+<h2>I'm a <span id="typing-text">Python Full Stack Developer</span></h2>
+<p class="hero-description">B.Tech Information Technology student passionate about building modern, responsive and user-friendly web applications using Python and full-stack technologies.</p>
+<a href="#projects" class="btn">View My Projects <i class="fas fa-arrow-right"></i></a>
+<a href="#contact" class="btn secondary-btn">Contact Me</a>
+<div class="social-links">
+<a href="https://www.linkedin.com/in/leeladevi-manikandan-70195b386" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a href="https://github.com/leeladevirevathi-ship-it" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://www.instagram.com/leela_4506_/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="mailto:leeladevirevathi@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</div>
+<div class="hero-image"><div class="profile-card"><img src="images/profile.jpg" alt="M. Leeladevi"></div></div>
+</section>
+
+<section id="about">
+<div class="section-title"><span>GET TO KNOW ME</span><h2>About Me</h2></div>
+<div class="about-container">
+<div class="about-card"><i class="fas fa-laptop-code"></i><h3>Code. Learn. Build.</h3><p>Turning ideas into practical digital solutions.</p></div>
+<div class="about-content">
+<h3>Passionate About <span>Technology</span></h3>
+<p>I'm <b>M. Leeladevi</b>, a B.Tech Information Technology student at Adhiparasakthi Engineering College.</p>
+<p>I enjoy creating responsive websites and applications using modern web technologies.</p>
+<p>My goal is to become a skilled <b>Python Full Stack Developer</b>.</p>
+<div class="about-info">
+<div><span>Name</span><b>M. Leeladevi</b></div>
+<div><span>Degree</span><b>B.Tech IT</b></div>
+<div><span>College</span><b>Adhiparasakthi Engineering College</b></div>
+<div><span>Goal</span><b>Python Full Stack Developer</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="section-title"><span>WHAT I KNOW</span><h2>My Skills</h2></div>
+<div class="skills-grid">
+<div class="skill-card"><div class="skill-icon"><i class="fab fa-html5"></i></div><h3>HTML</h3><p>Structured and semantic web pages.</p><div class="skill-bar"><span style="width:90%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fab fa-css3-alt"></i></div><h3>CSS</h3><p>Responsive and modern UI designs.</p><div class="skill-bar"><span style="width:85%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fab fa-js"></i></div><h3>JavaScript</h3><p>Interactive website functionality.</p><div class="skill-bar"><span style="width:80%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fab fa-python"></i></div><h3>Python</h3><p>Application and backend development.</p><div class="skill-bar"><span style="width:85%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fas fa-server"></i></div><h3>Flask</h3><p>Python web applications.</p><div class="skill-bar"><span style="width:75%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fas fa-database"></i></div><h3>MySQL</h3><p>Relational database management.</p><div class="skill-bar"><span style="width:75%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fas fa-leaf"></i></div><h3>MongoDB</h3><p>NoSQL databases and collections.</p><div class="skill-bar"><span style="width:70%"></span></div></div>
+<div class="skill-card"><div class="skill-icon"><i class="fab fa-git-alt"></i></div><h3>Git & GitHub</h3><p>Source code management.</p><div class="skill-bar"><span style="width:75%"></span></div></div>
+</div>
+</section>
+
+<section id="education">
+<div class="section-title"><span>MY ACADEMIC JOURNEY</span><h2>Education</h2></div>
+<div class="timeline"><div class="timeline-item"><div class="timeline-content"><span class="timeline-date">2024 – 2028</span><h3>B.Tech Information Technology</h3><h4>Adhiparasakthi Engineering College</h4><p>Currently pursuing B.Tech in Information Technology with a focus on programming, web development, databases and software technologies.</p></div></div></div>
+</section>
+
+<section id="experience">
+<div class="section-title"><span>MY EXPERIENCE</span><h2>Internship</h2></div>
+<div class="experience-card"><div class="experience-icon"><i class="fas fa-briefcase"></i></div><div class="experience-content"><span class="experience-date">2026</span><h3>Python Full Stack Development</h3><h4>VEI Technology</h4><p>Completed an internship focused on Python Full Stack Development, frontend technologies, Python backend development, databases and web application development.</p><div class="experience-tags"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Database</span></div></div></div>
+</section>
+
+<section id="projects">
+<div class="section-title"><span>MY WORK</span><h2>Featured Projects</h2></div>
+<div class="projects-grid">
+<div class="project-card"><div class="project-icon"><i class="fas fa-rocket"></i></div><span class="project-number">01</span><h3>CareerPilot</h3><p>AI-Powered Career Navigation Platform to help students discover suitable career paths, skills and learning roadmaps.</p><div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>MongoDB</span></div><span class="project-btn">Project Coming Soon</span></div>
+<div class="project-card"><div class="project-icon"><i class="fas fa-comments"></i></div><span class="project-number">02</span><h3>APEC Student Complaint Portal</h3><p>A student grievance portal to submit complaints, track status and manage records efficiently.</p><div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span></div><a class="project-btn" href="https://leeladevirevathi-ship-it.github.io/APEC-Complaint-Portal/" target="_blank">View Project <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+<div class="project-card"><div class="project-icon"><i class="fas fa-robot"></i></div><span class="project-number">03</span><h3>AI-Driven Scheme Matcher</h3><p>An AI platform helping marginalized entrepreneurs identify suitable government schemes.</p><div class="project-tech"><span>AI</span><span>React</span><span>Python</span><span>NLP</span><span>MySQL</span></div><a class="project-btn" href="https://leeladevirevathi-ship-it.github.io/AiSchemeMatcher/" target="_blank">View Project <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+</div>
+</section>
+
+<section id="certifications">
+<div class="section-title"><span>MY ACHIEVEMENTS</span><h2>Certifications</h2></div>
+<div class="certifications-grid">
+<div class="certificate-card"><div class="certificate-icon"><i class="fas fa-certificate"></i></div><h3>Python Full Stack Development</h3><p>VEI Technology</p><span>2026</span></div>
+<div class="certificate-card"><div class="certificate-icon"><i class="fas fa-award"></i></div><h3>Web Development</h3><p>Professional Learning</p><span>2026</span></div>
+<div class="certificate-card"><div class="certificate-icon"><i class="fas fa-laptop-code"></i></div><h3>Technical Learning & Projects</h3><p>Information Technology</p><span>2026</span></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="section-title"><span>LET'S CONNECT</span><h2>Contact Me</h2></div>
+<div class="contact-container">
+<div class="contact-info"><h3>Let's Build Something <span>Amazing</span></h3><p>Have a project idea, internship opportunity or collaboration? Feel free to reach out.</p>
+<div class="contact-item"><i class="fas fa-envelope contact-icon"></i><div><span>Email</span><a href="mailto:leeladevirevathi@gmail.com">leeladevirevathi@gmail.com</a></div></div>
+<div class="contact-item"><i class="fas fa-phone contact-icon"></i><div><span>Phone</span><a href="tel:7448421338">+91 7448421338</a></div></div>
+<div class="contact-item"><i class="fab fa-linkedin contact-icon"></i><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/leeladevi-manikandan-70195b386" target="_blank">LinkedIn Profile</a></div></div>
+<div class="contact-item"><i class="fab fa-github contact-icon"></i><div><span>GitHub</span><a href="https://github.com/leeladevirevathi-ship-it" target="_blank">GitHub Profile</a></div></div>
+</div>
+<div class="contact-form-container">
+<form id="contact-form">
+<div class="form-group"><label>Your Name</label><input id="name" type="text" placeholder="Enter your name" required></div>
+<div class="form-group"><label>Your Email</label><input id="email" type="email" placeholder="Enter your email" required></div>
+<div class="form-group"><label>Subject</label><input id="subject" type="text" placeholder="Enter subject" required></div>
+<div class="form-group"><label>Message</label><textarea id="message" rows="5" placeholder="Write your message..." required></textarea></div>
+<button class="btn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+</form>
+</div>
+</div>
+</section>
+
+<footer><div class="footer-logo">&lt;LeelaVerse/&gt;</div><p>Designed & Developed by <b>M. Leeladevi</b></p>
+<div class="footer-social"><a href="https://www.linkedin.com/in/leeladevi-manikandan-70195b386"><i class="fab fa-linkedin"></i></a><a href="https://github.com/leeladevirevathi-ship-it"><i class="fab fa-github"></i></a><a href="https://www.instagram.com/leela_4506_/"><i class="fab fa-instagram"></i></a><a href="mailto:leeladevirevathi@gmail.com"><i class="fas fa-envelope"></i></a></div>
+<p class="copyright">© 2026 Leeladevi. All Rights Reserved.</p>
+</footer>
+
+<button class="scroll-top" id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+const menu=document.getElementById("nav-menu"),toggle=document.getElementById("menu-toggle");
+toggle.onclick=()=>{menu.classList.toggle("active");toggle.innerHTML=menu.classList.contains("active")?'<i class="fas fa-xmark"></i>':'<i class="fas fa-bars"></i>'};
+document.querySelectorAll(".nav-link").forEach(a=>a.onclick=()=>{menu.classList.remove("active");toggle.innerHTML='<i class="fas fa-bars"></i>'});
+
+const roles=["Python Full Stack Developer","Web Developer","Python Developer","Frontend Developer","IT Student"];
+let r=0,c=0,del=false;
+function type(){let el=document.getElementById("typing-text");el.textContent=roles[r].substring(0,c);if(!del&&c++===roles[r].length){del=true;setTimeout(type,1500);return}if(del&&c--===0){del=false;r=(r+1)%roles.length}setTimeout(type,del?50:90)}
+type();
+
+const navLinks=document.querySelectorAll(".nav-link"),sections=document.querySelectorAll("section[id]"),topBtn=document.getElementById("scroll-top");
+window.addEventListener("scroll",()=>{
+let pos=window.scrollY+150;
+sections.forEach(s=>{if(pos>=s.offsetTop&&pos<s.offsetTop+s.offsetHeight){navLinks.forEach(a=>a.classList.remove("active"));document.querySelector('.nav-link[href="#'+s.id+'"]')?.classList.add("active")}});
+topBtn.classList.toggle("show",window.scrollY>400);
+});
+topBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("active");observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".skill-card,.project-card,.certificate-card,.timeline-content,.experience-card,.about-card,.contact-form-container").forEach(el=>{el.classList.add("reveal");observer.observe(el)});
+
+document.getElementById("contact-form").onsubmit=e=>{
+e.preventDefault();
+const name=document.getElementById("name").value.trim(),email=document.getElementById("email").value.trim(),subject=document.getElementById("subject").value.trim(),message=document.getElementById("message").value.trim();
+if(!name||!email||!subject||!message){alert("Please fill in all fields.");return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Enter a valid email address.");return}
+alert("Thank you, "+name+"! Your message has been submitted successfully.");
+e.target.reset();
+};
+document.querySelector(".copyright").textContent="© "+new Date().getFullYear()+" Leeladevi. All Rights Reserved.";
+</script>
+</body>
+</html>
